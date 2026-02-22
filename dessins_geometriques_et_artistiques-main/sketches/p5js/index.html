@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Défis Créatifs - Janvier 2025</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+        <script src="https://unpkg.com/rivescript@latest/dist/rivescript.min.js"></script>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+
+            body {
+                font-family: "Arial", sans-serif;
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                color: #fff;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            header {
+                text-align: center;
+                padding: 40px 20px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 20px;
+                margin-bottom: 40px;
+                backdrop-filter: blur(10px);
+            }
+
+            h1 {
+                font-size: 3em;
+                margin-bottom: 10px;
+                background: linear-gradient(45deg, #64c8ff, #ff64c8);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .subtitle {
+                font-size: 1.2em;
+                color: #64c8ff;
+                opacity: 0.8;
+            }
+
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+
+            .day-card {
+                background: rgba(255, 255, 255, 0.05);
+                border: 2px solid rgba(100, 200, 255, 0.3);
+                border-radius: 15px;
+                padding: 20px;
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(5px);
+            }
+
+            .day-card:hover {
+                transform: translateY(-5px);
+                border-color: #64c8ff;
+                box-shadow: 0 10px 30px rgba(100, 200, 255, 0.3);
+                background: rgba(100, 200, 255, 0.1);
+            }
+
+            .day-number {
+                font-size: 2em;
+                font-weight: bold;
+                color: #64c8ff;
+                margin-bottom: 10px;
+            }
+
+            .day-title {
+                font-size: 0.9em;
+                color: #fff;
+                opacity: 0.9;
+                line-height: 1.4;
+            }
+
+            #sketch-container {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                z-index: 1000;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+            }
+
+            #sketch-container.active { display: flex; }
+
+            .sketch-header { margin-bottom: 20px; text-align: center; }
+
+            .sketch-title {
+                font-size: 2em;
+                color: #64c8ff;
+                margin-bottom: 10px;
+            }
+
+            .close-btn {
+                position: absolute;
+                top: 20px; right: 20px;
+                background: rgba(255, 100, 100, 0.8);
+                border: none; color: white;
+                font-size: 2em;
+                width: 50px; height: 50px;
+                border-radius: 50%;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1010;
+            }
+
+            .close-btn:hover {
+                background: rgba(255, 100, 100, 1);
+                transform: scale(1.1);
+            }
+
+            canvas { border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+            #chat-fab {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #64c8ff, #ff64c8);
+                border: none;
+                color: white;
+                font-size: 1.6em;
+                cursor: pointer;
+                box-shadow: 0 4px 20px rgba(100, 200, 255, 0.5);
+                z-index: 900;
+                transition: transform 0.2s, box-shadow 0.2s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #chat-fab:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 28px rgba(100, 200, 255, 0.7);
+            }
+
+            #chat-fab .fab-badge {
+                position: absolute;
+                top: -4px; right: -4px;
+                width: 18px; height: 18px;
+                background: #ff4466;
+                border-radius: 50%;
+                font-size: 0.5em;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+            }
+
+            #chat-panel {
+                position: fixed;
+                bottom: 100px;
+                right: 30px;
+                width: 360px;
+                max-height: 560px;
+                background: rgba(16, 18, 40, 0.97);
+                border: 2px solid rgba(100, 200, 255, 0.35);
+                border-radius: 20px;
+                display: flex;
+                flex-direction: column;
+                z-index: 900;
+                box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+                backdrop-filter: blur(16px);
+                transform: scale(0.85) translateY(20px);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.25s ease, opacity 0.25s ease;
+                overflow: hidden;
+            }
+
+            #chat-panel.open {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .chat-topbar {
+                padding: 14px 18px;
+                background: rgba(100, 200, 255, 0.08);
+                border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-shrink: 0;
+            }
+
+            .bot-avatar {
+                width: 38px; height: 38px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #64c8ff, #ff64c8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1em;
+                flex-shrink: 0;
+            }
+
+            .bot-info .bot-name { font-weight: bold; font-size: 0.95em; }
+            .bot-info .bot-status { font-size: 0.75em; color: #64c8ff; opacity: 0.7; }
+
+            .suggestions {
+                padding: 10px 14px 4px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                flex-shrink: 0;
+            }
+
+            .chip {
+                background: rgba(100,200,255,0.1);
+                border: 1px solid rgba(100,200,255,0.3);
+                border-radius: 20px;
+                padding: 3px 10px;
+                font-size: 0.75em;
+                cursor: pointer;
+                transition: all 0.2s;
+                color: #aaddff;
+                white-space: nowrap;
+            }
+
+            .chip:hover {
+                background: rgba(100,200,255,0.25);
+                border-color: #64c8ff;
+                color: #fff;
+            }
+
+            #chat-output {
+                flex: 1;
+                overflow-y: auto;
+                padding: 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                scroll-behavior: smooth;
+            }
+
+            #chat-output::-webkit-scrollbar { width: 4px; }
+            #chat-output::-webkit-scrollbar-track { background: transparent; }
+            #chat-output::-webkit-scrollbar-thumb {
+                background: rgba(100,200,255,0.25);
+                border-radius: 2px;
+            }
+
+            .msg {
+                max-width: 85%;
+                padding: 9px 13px;
+                border-radius: 14px;
+                font-size: 0.88em;
+                line-height: 1.5;
+                word-break: break-word;
+            }
+
+            .msg.user {
+                align-self: flex-end;
+                background: rgba(100, 200, 255, 0.18);
+                border: 1px solid rgba(100, 200, 255, 0.35);
+                border-bottom-right-radius: 4px;
+            }
+
+            .msg.bot {
+                align-self: flex-start;
+                background: rgba(255, 100, 200, 0.1);
+                border: 1px solid rgba(255, 100, 200, 0.22);
+                border-bottom-left-radius: 4px;
+            }
+
+            .msg .label {
+                font-size: 0.72em;
+                opacity: 0.45;
+                margin-bottom: 3px;
+            }
+
+            .chat-input-area {
+                display: flex;
+                padding: 12px 14px;
+                gap: 8px;
+                border-top: 1px solid rgba(100,200,255,0.15);
+                background: rgba(0,0,0,0.2);
+                flex-shrink: 0;
+            }
+
+            #chatInput {
+                flex: 1;
+                background: rgba(255,255,255,0.07);
+                border: 1px solid rgba(100,200,255,0.3);
+                border-radius: 10px;
+                color: #fff;
+                padding: 8px 12px;
+                font-size: 0.88em;
+                outline: none;
+                transition: border-color 0.2s;
+            }
+
+            #chatInput::placeholder { color: rgba(255,255,255,0.3); }
+            #chatInput:focus { border-color: #64c8ff; }
+
+            #chatSendBtn {
+                background: linear-gradient(135deg, #64c8ff, #4090dd);
+                border: none;
+                color: #fff;
+                padding: 8px 16px;
+                border-radius: 10px;
+                cursor: pointer;
+                font-size: 0.88em;
+                font-weight: bold;
+                transition: opacity 0.2s, transform 0.1s;
+                flex-shrink: 0;
+            }
+
+            #chatSendBtn:hover { opacity: 0.9; transform: scale(1.03); }
+            #chatSendBtn:active { transform: scale(0.97); }
+
+            @media (max-width: 768px) {
+                h1 { font-size: 2em; }
+
+                .grid {
+                    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                    gap: 15px;
+                }
+
+                #chat-panel {
+                    width: calc(100vw - 40px);
+                    right: 20px;
+                    bottom: 90px;
+                }
+
+                #chat-fab {
+                    right: 20px;
+                    bottom: 20px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="container">
+            <header>
+                <h1>🎨 Défis Créatifs Janvier</h1>
+                <p class="subtitle">31 jours de visualisations génératives — Genuary 2025</p>
+            </header>
+
+            <div class="grid" id="days-grid"></div>
+        </div>
+
+        <!-- Sketch overlay -->
+        <div id="sketch-container">
+            <button class="close-btn" onclick="closeSketch()">×</button>
+            <div class="sketch-header">
+                <h2 class="sketch-title" id="current-title"></h2>
+            </div>
+            <div id="canvas-container"></div>
+        </div>
+
+        <!-- Bouton flottant chatbot -->
+        <button id="chat-fab" onclick="toggleChat()" title="Demande à Mila Bot !">
+            🤖
+            <span class="fab-badge">?</span>
+        </button>
+
+        <!-- Panneau chatbot -->
+        <div id="chat-panel">
+            <div class="chat-topbar">
+                <div class="bot-avatar">🎨</div>
+                <div class="bot-info">
+                    <div class="bot-name">Mila Bot</div>
+                    <div class="bot-status" id="bot-status">Chargement...</div>
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <span class="chip" onclick="sendChip('Jour 1')">Jour 1</span>
+                <span class="chip" onclick="sendChip('Jour 13')">Jour 13</span>
+                <span class="chip" onclick="sendChip('Jour 31')">Jour 31</span>
+                <span class="chip" onclick="sendChip('c est quoi genuary')">Genuary ?</span>
+                <span class="chip" onclick="sendChip('ton jour prefere')">Préféré ?</span>
+            </div>
+
+            <div id="chat-output"></div>
+
+            <div class="chat-input-area">
+                <input id="chatInput" type="text"
+                    placeholder="Ex : jour 7, consigne 15..."
+                    autocomplete="off" />
+                <button id="chatSendBtn" onclick="botChat()">→</button>
+            </div>
+        </div>
+
+        <script>
+            // =============================================
+            // GRILLE DES JOURS
+            // =============================================
+            const days = [
+                { num: 1,  title: "Une couleur, une forme" },
+                { num: 2,  title: "Les 12 principes de l'animation" },
+                { num: 3,  title: "Fibonacci pour toujours" },
+                { num: 4,  title: "Basse résolution" },
+                { num: 5,  title: "Écrire « Genuary »" },
+                { num: 6,  title: "Lumières allumées / éteintes" },
+                { num: 7,  title: "Algèbre de Boole" },
+                { num: 8,  title: "Une ville" },
+                { num: 9,  title: "Automate fou" },
+                { num: 10, title: "Coordonnées polaires" },
+                { num: 11, title: "Quine" },
+                { num: 12, title: "Boîtes seulement" },
+                { num: 13, title: "Autoportrait" },
+                { num: 14, title: "Tout s'emboîte parfaitement" },
+                { num: 15, title: "Objet invisible, ombres visibles" },
+                { num: 16, title: "Ordre et désordre" },
+                { num: 17, title: "Groupe de papiers peints" },
+                { num: 18, title: "Chemin inattendu" },
+                { num: 19, title: "16x16" },
+                { num: 20, title: "Un seul trait" },
+                { num: 21, title: "Affiche Bauhaus" },
+                { num: 22, title: "Traceur à stylo prêt" },
+                { num: 23, title: "Transparence" },
+                { num: 24, title: "Le cauchemar des perfectionnistes" },
+                { num: 25, title: "Géométrie organique" },
+                { num: 26, title: "Grilles récursives" },
+                { num: 27, title: "Forme de vie" },
+                { num: 28, title: "Pas de bibliothèques, HTML seulement" },
+                { num: 29, title: "Évolution génétique et mutation" },
+                { num: 30, title: "Ce n'est pas un bug, c'est une fonctionnalité" },
+                { num: 31, title: "Journée GLSL" },
+            ];
+
+            const grid = document.getElementById("days-grid");
+            days.forEach((day) => {
+                const card = document.createElement("div");
+                card.className = "day-card";
+                card.innerHTML = `
+                    <div class="day-number">Jour ${day.num}</div>
+                    <div class="day-title">${day.title}</div>
+                `;
+                card.onclick = () => loadDay(day.num, day.title);
+                grid.appendChild(card);
+            });
+
+            // =============================================
+            // SKETCHES P5.JS
+            // =============================================
+            let currentSketch = null;
+
+            function loadDay(dayNum, title) {
+                if (currentSketch) { currentSketch.remove(); currentSketch = null; }
+
+                const script = document.createElement("script");
+                script.src = `./sketches/janv${String(dayNum).padStart(2, "0")}.js`;
+                script.onload = () => {
+                    document.getElementById("sketch-container").classList.add("active");
+                    document.getElementById("current-title").textContent = `Jour ${dayNum} - ${title}`;
+                    if (window.createSketch) {
+                        currentSketch = new p5(window.createSketch, "canvas-container");
+                    }
+                };
+                script.onerror = () => {
+                    alert(`Erreur: janv${String(dayNum).padStart(2, "0")}.js introuvable.`);
+                };
+                document.head.appendChild(script);
+            }
+
+            function closeSketch() {
+                document.getElementById("sketch-container").classList.remove("active");
+                if (currentSketch) { currentSketch.remove(); currentSketch = null; }
+                document.getElementById("canvas-container").innerHTML = "";
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeSketch();
+            });
+
+            // =============================================
+            // CHATBOT — RIVESCRIPT
+            // =============================================
+            var bot = new RiveScript();
+
+            // Charger les fichiers .rive depuis le dossier chatbot/
+            bot.loadFile(["chatbot/begin.rive", "chatbot/dialogue.rive"])
+                .then(botReady)
+                .catch(botError);
+
+            function botReady() {
+                bot.sortReplies();
+                document.getElementById("bot-status").textContent = "En ligne ✓";
+                addMsg("bot", "Salut ! Je suis Mila Bot 🎨 Demande-moi une consigne Genuary, par exemple « Jour 7 » !");
+            }
+
+            function botError(err) {
+                document.getElementById("bot-status").textContent = "⚠️ Erreur .rive";
+                console.error("RiveScript:", err);
+                addMsg("bot", "⚠️ Impossible de charger les fichiers .rive. Vérifie que chatbot/begin.rive et chatbot/dialogue.rive existent.");
+            }
+
+            function addMsg(who, text) {
+                const out = document.getElementById("chat-output");
+                const div = document.createElement("div");
+                div.className = "msg " + who;
+
+                const label = document.createElement("div");
+                label.className = "label";
+                label.textContent = who === "user" ? "Toi" : "Mila Bot";
+                div.appendChild(label);
+
+                const content = document.createElement("div");
+                content.innerHTML = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+                div.appendChild(content);
+
+                out.appendChild(div);
+                out.scrollTop = out.scrollHeight;
+            }
+
+            function botChat() {
+                const input = document.getElementById("chatInput");
+                const text = input.value.trim();
+                if (!text) return;
+
+                addMsg("user", text);
+                input.value = "";
+
+                bot.sortReplies();
+                bot.reply("local-user", text).then(function(reply) {
+                    addMsg("bot", reply);
+                });
+            }
+
+            function sendChip(text) {
+                document.getElementById("chatInput").value = text;
+                botChat();
+            }
+
+            document.getElementById("chatInput").addEventListener("keydown", function(e) {
+                if (e.key === "Enter") botChat();
+            });
+
+            // =============================================
+            // TOGGLE PANNEAU CHAT
+            // =============================================
+            let chatOpen = false;
+
+            function toggleChat() {
+                chatOpen = !chatOpen;
+                const panel = document.getElementById("chat-panel");
+                const fab   = document.getElementById("chat-fab");
+
+                if (chatOpen) {
+                    panel.classList.add("open");
+                    fab.innerHTML = "✕";  // icône fermer
+                    fab.style.background = "linear-gradient(135deg, #ff6464, #dd4040)";
+                    // Enlever la badge une fois ouvert
+                    const badge = fab.querySelector(".fab-badge");
+                    if (badge) badge.remove();
+                } else {
+                    panel.classList.remove("open");
+                    fab.innerHTML = "🤖";
+                    fab.style.background = "linear-gradient(135deg, #64c8ff, #ff64c8)";
+                }
+            }
+
+            // Fermer le chat si on ouvre un sketch (pour éviter la superposition)
+            function closeSketch() {
+                document.getElementById("sketch-container").classList.remove("active");
+                if (currentSketch) { currentSketch.remove(); currentSketch = null; }
+                document.getElementById("canvas-container").innerHTML = "";
+            }
+        </script>
+    </body>
+</html>

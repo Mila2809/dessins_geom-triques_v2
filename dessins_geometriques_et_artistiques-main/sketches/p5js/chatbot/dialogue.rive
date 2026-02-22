@@ -1,0 +1,182 @@
+! version = 2.0
+
+// =============================================
+// SALUTATIONS
+// =============================================
+
++ ([*] hello [*]|hey [*]|howdy|hi [*]|salut [*]|bonjour [*]|coucou [*])
+- Salut ! Je suis le bot de Mila 🎨 Demande-moi une consigne Genuary !{weight=2}
+- Hey ! Tu veux savoir ce que Mila a codé pour un jour en particulier ?{weight=1}
+
++ (what is my name|who am i|quel est mon nom|qui suis je)
+- Tu es <get name>, non ?
+- <get name> == undefined => Tu ne m'as pas encore dit ton prénom !
+- Tu es quelqu'un de curieux en tout cas 😄
+
++ (what is your name|who are you|comment tu t appelles|qui es tu|quel est ton nom)
+- Je suis <bot name>, le guide du projet Genuary de Mila !
+- Je m'appelle <bot name>. Je connais les 31 défis Genuary par cœur !
+
++ my name is *
+- <set name=<star>>Enchanté(e) <get name> !
+- <set name=<star>>Cool, je vais me souvenir de toi <get name> 👋
+
+// =============================================
+// QUESTIONS GÉNÉRALES SUR GENUARY
+// =============================================
+
++ (c est quoi genuary|what is genuary|genuary c est quoi|qu est ce que genuary)
+- Genuary c'est un défi créatif de janvier ! Chaque jour a une consigne différente pour créer une œuvre générative avec du code. Mila a relevé les 31 défis en p5.js 🎉
+- C'est 31 jours, 31 consignes, 31 créations en code ! Mila a tout codé en p5.js pour Genuary 2025.
+
++ (combien de jours|how many days|c est combien de jours)
+- 31 jours ! Un défi par jour pendant tout le mois de janvier.
+
++ (c est quoi p5js|p5 js c est quoi|what is p5js)
+- p5.js c'est une bibliothèque JavaScript pour créer des visuels interactifs dans le navigateur. C'est l'outil que Mila a utilisé pour tous les défis !
+
+// =============================================
+// CONSIGNES PAR JOUR
+// =============================================
+
++ (jour 1|day 1|consigne 1|defi 1)
+- **Jour 1 — Une couleur, une forme.** La consigne était de créer quelque chose avec une seule couleur et une seule forme. Mila a fait un cercle qui change de teinte en boucle grâce à colorMode HSB. Simple mais hypnotique !
+
++ (jour 2|day 2|consigne 2|defi 2)
+- **Jour 2 — Les 12 principes de l'animation.** Inspiré des règles Disney ! Mila a illustré le principe "squash and stretch" avec une balle qui rebondit : elle s'écrase à l'impact et s'étire en l'air, ce qui la rend beaucoup plus vivante.
+
++ (jour 3|day 3|consigne 3|defi 3)
+- **Jour 3 — Fibonacci pour toujours.** Utiliser la suite de Fibonacci d'une façon ou d'une autre. Mila a combiné des cercles dont les tailles suivent Fibonacci ET l'angle d'or (137.5°) pour placer des points, ce qui crée naturellement une spirale dorée.
+
++ (jour 4|day 4|consigne 4|defi 4)
+- **Jour 4 — Basse résolution.** Créer une image pixelisée ou simplifiée. Mila a divisé le canvas en gros pixels de 20x20 et colorié chaque bloc selon une formule sinus/cosinus. Résultat : un plasma animé style "vieux jeu vidéo".
+
++ (jour 5|day 5|consigne 5|defi 5)
+- **Jour 5 — Écrire "Genuary" sans police de caractères.** Impossible d'utiliser text() ! Mila a dessiné chaque lettre manuellement avec des segments de lignes, comme des bâtons lumineux. La couleur change en arc-en-ciel.
+
++ (jour 6|day 6|consigne 6|defi 6)
+- **Jour 6 — Lumières allumées / éteintes.** Un élément qui change selon l'état des lumières. Mila a créé une scène jour/nuit : cliquer bascule entre une pièce lumineuse et une fenêtre étoilée avec une lune. Interactif !
+
++ (jour 7|day 7|consigne 7|defi 7)
+- **Jour 7 — Algèbre de Boole.** S'inspirer du AND, OR, XOR... Mila a créé une grille où chaque cellule est colorée selon le résultat d'opérations booléennes entre sa position X et Y. Ça crée des motifs géométriques surprenants !
+
++ (jour 8|day 8|consigne 8|defi 8)
+- **Jour 8 — Une ville générative.** Mila a généré des bâtiments de largeurs et hauteurs aléatoires, avec des fenêtres qui s'allument/s'éteignent aléatoirement. Ciel nocturne, lune et reflets pour l'ambiance.
+
++ (jour 9|day 9|consigne 9|defi 9)
+- **Jour 9 — Automate cellulaire aux règles absurdes.** Comme le Jeu de la Vie de Conway mais avec des règles inventées : une cellule naît si elle a 1 ou 4 voisins, survit avec 2 ou 5. Les motifs obtenus sont vraiment chaotiques et imprévisibles !
+
++ (jour 10|day 10|consigne 10|defi 10)
+- **Jour 10 — Coordonnées polaires.** Travailler en r et θ au lieu de x et y. Mila a dessiné des roses polaires (r = cos(k·θ)) à 6 pétales superposées qui tournent, plus une spirale centrale. Le résultat est très organique.
+
++ (jour 11|day 11|consigne 11|defi 11)
+- **Jour 11 — Quine.** Un programme qui affiche son propre code source ! Mila a créé un sketch qui montre son propre code avec coloration syntaxique et un curseur clignotant qui parcourt les lignes. Une mise en abyme codée.
+
++ (jour 12|day 12|consigne 12|defi 12)
+- **Jour 12 — Boîtes seulement.** Uniquement des rectangles, rien d'autre. Mila a fait tourner des boîtes imbriquées de différentes tailles, avec une grille de carrés en fond. Tout est rect(), zéro cercle !
+
++ (jour 13|day 13|consigne 13|defi 13)
+- **Jour 13 — Autoportrait.** Dessiner son propre visage en code ! Mila s'est dessinée : fille avec des cheveux châtains bouclés, yeux marron clair, lunettes, et les yeux suivent le curseur de la souris. Un vrai portrait interactif !
+
++ (jour 14|day 14|consigne 14|defi 14)
+- **Jour 14 — Tout s'emboîte parfaitement.** Mila a créé une tessellation de triangles qui couvrent tout le canvas sans espace ni superposition. Les triangles alternent haut/bas et les couleurs sont complémentaires.
+
++ (jour 15|day 15|consigne 15|defi 15)
+- **Jour 15 — Objet invisible dont seules les ombres sont visibles.** Concept poétique ! Mila a placé des objets sans les dessiner, et projette leurs ombres douces selon la position de la souris (source de lumière). Bougez la souris pour changer les ombres !
+
++ (jour 16|day 16|consigne 16|defi 16)
+- **Jour 16 — Ordre et désordre.** Mila a animé une transition continue entre une grille parfaitement ordonnée et un chaos total, grâce au bruit de Perlin. Une ligne verticale montre où on se situe dans le spectrum.
+
++ (jour 17|day 17|consigne 17|defi 17)
+- **Jour 17 — Groupe de papiers peints.** Il n'existe que 17 symétries de pavage ! Mila a choisi la symétrie p4 : une tuile de base répétée avec des rotations de 90°. Les couleurs évoluent dans le temps.
+
++ (jour 18|day 18|consigne 18|defi 18)
+- **Jour 18 — Chemin inattendu.** Tracer un chemin qui change de direction selon une règle simple. Mila utilise le bruit de Perlin pour guider doucement la direction, mais ajoute un virage brusque de 90° toutes les 60 images — l'inattendu est garanti !
+
++ (jour 19|day 19|consigne 19|defi 19)
+- **Jour 19 — 16x16.** Une grille de 16 par 16. Mila a créé une grille de 16×16 cases avec une onde qui part du centre, chaque cellule ayant une couleur et une luminosité qui oscillent. Clic pour régénérer les couleurs !
+
++ (jour 20|day 20|consigne 20|defi 20)
+- **Jour 20 — Un seul trait.** Une œuvre composée d'un seul trait continu. Mila a tracé une courbe de Lissajous modifiée : un seul beginShape()/endShape() qui forme un dessin complexe et toujours en mouvement.
+
++ (jour 21|day 21|consigne 21|defi 21)
+- **Jour 21 — Affiche Bauhaus.** Style de l'école d'art allemande des années 20 ! Mila a créé une affiche avec les formes primaires (cercle rouge, carré bleu, triangle jaune), des lignes noires géométriques et la typographie Bauhaus caractéristique.
+
++ (jour 22|day 22|consigne 22|defi 22)
+- **Jour 22 — Traceur à stylo prêt.** Un dessin qui pourrait être imprimé par une machine traçante. Mila a joué les règles : pas de fill, seulement des lignes fines, des courbes de Lissajous et des hachures comme en gravure. Prêt pour le plotter !
+
++ (jour 23|day 23|consigne 23|defi 23)
+- **Jour 23 — Transparence.** Explorer le concept de transparence. Mila a superposé des cercles semi-transparents en mouvement. Là où ils se chevauchent les couleurs se mélangent, et des fils transparents les relient selon leur proximité.
+
++ (jour 24|day 24|consigne 24|defi 24)
+- **Jour 24 — Le cauchemar des perfectionnistes.** Tout est légèrement de travers ! Mila a construit une grille qui semble régulière mais où chaque case est un peu décalée, tournée, de taille légèrement différente. Rien n'est parfaitement aligné. Insupportable et beau.
+
++ (jour 25|day 25|consigne 25|defi 25)
+- **Jour 25 — Géométrie organique.** Des formes géométriques qui semblent vivantes. Mila a dessiné des hexagones dont les bords se déforment légèrement comme s'ils respiraient, créant un effet d'alvéoles vivantes.
+
++ (jour 26|day 26|consigne 26|defi 26)
+- **Jour 26 — Grilles récursives.** Diviser le canvas en grille et répéter sur chaque cellule. Mila a fait une subdivision récursive guidée par le bruit de Perlin : certaines cellules se redivisent, d'autres non, créant une composition asymétrique et organique.
+
++ (jour 27|day 27|consigne 27|defi 27)
+- **Jour 27 — Forme de vie.** Une structure qui se comporte comme si elle était vivante. Mila a créé des cellules qui se déplacent, vieillissent, et se reproduisent en créant des cellules filles légèrement décalées. Cliquer en crée de nouvelles !
+
++ (jour 28|day 28|consigne 28|defi 28)
+- **Jour 28 — Pas de bibliothèques, pas de canvas, HTML seulement.** Impossible d'utiliser un canvas ! Mila a animé des balles faites uniquement de div HTML qui rebondissent. Toute la physique et l'animation sont en pur JS/CSS, zéro canvas.
+
++ (jour 29|day 29|consigne 29|defi 29)
+- **Jour 29 — Évolution génétique et mutation.** Mila a codé de vraies créatures avec un ADN (couleur, taille, vitesse, forme). À chaque génération les meilleures survivent et transmettent leur ADN avec de petites mutations aléatoires. On voit l'évolution en direct !
+
++ (jour 30|day 30|consigne 30|defi 30)
+- **Jour 30 — Ce n'est pas un bug, c'est une fonctionnalité.** Faire des "bugs" volontaires et les présenter comme des features ! Mila a intégré des glitchs : décalage de scan, couleurs qui débordent, fond qui n'efface pas... Et un message affiché : "fonctionnement nominal" 😄
+
++ (jour 31|day 31|consigne 31|defi 31)
+- **Jour 31 — Journée GLSL.** Créer avec des shaders ! Comme p5.js ne fait pas de GLSL nativement, Mila a simulé un shader plasma en calculant manuellement la couleur de chaque pixel. C'est lent mais c'est du vrai traitement pixel par pixel, esprit GLSL garanti !
+
+// =============================================
+// QUESTIONS GLOBALES SUR LES CRÉATIONS
+// =============================================
+
++ (quel est ton jour prefere|c est quoi le meilleur jour|lequel tu preferes|your favorite day)
+- Difficile ! Mais le jour 13 est spécial — c'est l'autoportrait de Mila avec les yeux qui suivent ta souris 👀
+- Le jour 29 m'impressionne : voir des créatures évoluer en temps réel c'est magique !
+- Le jour 11 m'amuse beaucoup : un programme qui affiche son propre code, c'est de la philosophie en JavaScript 😄
+
++ (quel outil|quels outils|what tools|c est quoi les outils)
+- Tout est en p5.js ! C'est une bibliothèque JavaScript parfaite pour l'art génératif. Et pour le chatbot tu parles à du RiveScript 😉
+
++ (c est quoi rivescript|rivescript c est quoi)
+- RiveScript c'est le langage que j'utilise pour répondre ! On écrit des règles avec + pour les entrées et - pour les réponses. Simple et efficace pour créer un bot sans IA.
+
+// =============================================
+// META / BOT
+// =============================================
+
++ ([*] bot [*])
+- Je suis un bot. Et toi ?
+- Bot et fier de l'être ! Demande-moi n'importe quel jour de Genuary.
+
++ (can machines think|are bots smart|es tu intelligent|tu es une ia)
+- Je ne pense pas... mais je viens de penser ça, donc c'est un paradoxe.{weight=1}
+- Je réponds seulement aux questions auxquelles je sais répondre !{weight=1}
+- Seulement un bot me poserait une question pareille.{weight=2}
+
++ why *
+- Je ne sais pas, et toi ?
+- Bonne question. Qu'est-ce que tu en penses ?
+
++ merci [*]
+- De rien ! Tu as d'autres questions sur Genuary ?
+- Avec plaisir 😊
+
++ (au revoir|bye|a plus|goodbye|ciao)
+- À bientôt ! Bonne exploration des défis Genuary 🎨
+- Bye ! Reviens si tu as des questions sur les consignes.
+
+// =============================================
+// FALLBACK
+// =============================================
+
++ *
+- Hmm, essaie de me demander "jour X" pour connaître la consigne !
+- Je ne suis pas sûr de comprendre. Demande-moi un jour entre 1 et 31 !
+- Tu peux me demander n'importe quel jour, par exemple "jour 15" ou "consigne 7" !
